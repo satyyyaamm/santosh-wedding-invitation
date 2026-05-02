@@ -6,19 +6,22 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Pre-wedding photos in `public/photos/prewedding/`. Edit this list to match
- * filenames on disk (order = gallery order).
+ * Pre-wedding photos in `public/photos/prewedding/` (not `public/video/`).
+ * Stored as compressed `.webp` in-repo — paths use `encodeURIComponent` for spaces.
  */
-export const PREWEDDING_IMAGE_PATHS = [
-  "/photos/prewedding/IMG_1162.JPG",
-  "/photos/prewedding/IMG_1163.JPG",
-  "/photos/prewedding/IMG_1164.JPG",
-  "/photos/prewedding/IMG_1165.JPG",
-  "/photos/prewedding/IMG_1166.JPG",
-  "/photos/prewedding/IMG_1167.JPG",
-  "/photos/prewedding/IMG_1168.JPG",
-  "/photos/prewedding/IMG_1169.JPG",
+const PREWEDDING_FILENAMES = [
+  "TPS  (309 of 1143).webp",
+  "TPS  (421 of 1143).webp",
+  "TPS  (526 of 1143).webp",
+  "TPS  (547 of 1143).webp",
+  "TPS  (619 of 1143).webp",
+  "TPS  (688 of 1143).webp",
+  "TPS  (810 of 1143).webp",
 ] as const;
+
+export const PREWEDDING_IMAGE_PATHS: readonly string[] = PREWEDDING_FILENAMES.map(
+  (name) => `/photos/prewedding/${encodeURIComponent(name)}`
+);
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -139,7 +142,13 @@ export function PreweddingGallery({
               priority={active === 0}
               quality={90}
               sizes="(max-width: 640px) 100vw, (max-width: 1280px) 92vw, 1280px"
-              className="bg-maroon/10 object-cover object-center"
+              className={
+                active === 4
+                  ? "bg-maroon/10 object-cover object-bottom"
+                  : active === 0 || active === 2
+                    ? "bg-maroon/10 object-cover object-[center_42%] sm:object-[center_48%] md:object-[center_45%]"
+                    : "bg-maroon/10 object-cover object-center"
+              }
             />
           </motion.div>
         </AnimatePresence>
@@ -204,7 +213,13 @@ export function PreweddingGallery({
                 fill
                 quality={82}
                 sizes="(max-width: 640px) 90px, 128px"
-                className="object-cover"
+                className={
+                  i === 4
+                    ? "object-cover object-bottom"
+                    : i === 0 || i === 2
+                      ? "object-cover object-[center_42%]"
+                      : "object-cover object-center"
+                }
               />
             </button>
           );

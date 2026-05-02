@@ -65,11 +65,29 @@ const mapsEmbedSrc = `https://www.google.com/maps?q=${venueMapsQuery}&output=emb
 const directionsUrl = "https://maps.app.goo.gl/DoAfzZ9oebgxGcRh8";
 
 /**
- * Countdown backdrop: Mixkit stock clip “Sequence of a decorated wedding table” (ID 5224).
- * Free for commercial use — https://mixkit.co/license/#videoFree
+ * Countdown section background video — switch key to swap clip:
+ * - `mixkit` — small stock clip + poster (https://mixkit.co/license/#videoFree)
+ * - `traditional` — public/video/glimpse of traditional.mp4
  */
-const COUNTDOWN_BG_MP4 = "/video/countdown-bg.mp4";
-const COUNTDOWN_BG_POSTER = "/video/countdown-bg-poster.jpg";
+type CountdownBgKey = "mixkit" | "traditional";
+
+/** Spaces in filenames under `public/video/` are URL-encoded below. */
+const COUNTDOWN_BG: CountdownBgKey = "traditional";
+
+const countdownBgByKey: Record<
+  CountdownBgKey,
+  { src: string; poster?: string }
+> = {
+  mixkit: {
+    src: "/video/countdown-bg.mp4",
+    poster: "/video/countdown-bg-poster.jpg",
+  },
+  traditional: {
+    src: `/video/${encodeURIComponent("glimpse of traditional.mp4")}`,
+  },
+};
+
+const countdownBgVideo = countdownBgByKey[COUNTDOWN_BG];
 
 /** Smooth deceleration — short entrance, no sluggish tail. */
 const heroEase = [0.22, 1, 0.36, 1] as const;
@@ -455,16 +473,17 @@ export function WeddingInvitation() {
             <div className="absolute inset-0 bg-maroon" aria-hidden />
             {!reduceMotion ? (
               <video
+                key={countdownBgVideo.src}
                 className="absolute inset-0 h-full w-full object-cover [transform:translateZ(0)]"
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="auto"
-                poster={COUNTDOWN_BG_POSTER}
+                poster={countdownBgVideo.poster}
                 aria-hidden
               >
-                <source src={COUNTDOWN_BG_MP4} type="video/mp4" />
+                <source src={countdownBgVideo.src} type="video/mp4" />
               </video>
             ) : null}
             <div
