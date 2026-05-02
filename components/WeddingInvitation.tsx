@@ -95,6 +95,7 @@ const heroEase = [0.22, 1, 0.36, 1] as const;
 export function WeddingInvitation() {
   const reduceMotion = useReducedMotion();
   const bridgeRef = useRef<HTMLDivElement>(null);
+  const countdownVideoRef = useRef<HTMLVideoElement>(null);
   const [heroPassthrough, setHeroPassthrough] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -122,6 +123,14 @@ export function WeddingInvitation() {
 
   const scrollToSection = useCallback((id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
+  /** Native `loop` is not always honoured for long MP4s — restart explicitly on end. */
+  const replayCountdownBg = useCallback(() => {
+    const el = countdownVideoRef.current;
+    if (!el) return;
+    el.currentTime = 0;
+    void el.play().catch(() => {});
   }, []);
 
   /** Same motion as scrolling: smooth-scroll through the reveal bridge. */
@@ -474,6 +483,7 @@ export function WeddingInvitation() {
             {!reduceMotion ? (
               <video
                 key={countdownBgVideo.src}
+                ref={countdownVideoRef}
                 className="absolute inset-0 h-full w-full object-cover [transform:translateZ(0)]"
                 autoPlay
                 muted
@@ -481,6 +491,7 @@ export function WeddingInvitation() {
                 playsInline
                 preload="auto"
                 poster={countdownBgVideo.poster}
+                onEnded={replayCountdownBg}
                 aria-hidden
               >
                 <source src={countdownBgVideo.src} type="video/mp4" />
