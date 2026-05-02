@@ -26,7 +26,6 @@ export function EventCard({
   align,
 }: EventCardProps) {
   const isLeft = align === "left";
-  const hasMeals = Boolean(lunch || dinner);
 
   return (
     <motion.div
@@ -41,21 +40,21 @@ export function EventCard({
           : "ml-auto translate-x-[3%] sm:translate-x-[5%] md:translate-x-[8%]"
       }`}
     >
-      <span className="font-accent text-xs tracking-[0.45em] text-maroon/60 sm:text-sm">
+      <span className="font-accent text-[10px] tracking-[0.4em] text-maroon/60 sm:text-xs">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <h3 className="break-words font-display text-2xl text-maroon sm:text-3xl md:text-4xl">
+      <h3 className="whitespace-nowrap font-display text-base leading-tight tracking-tight text-maroon sm:text-2xl md:text-3xl">
         {title}
       </h3>
       {date || time ? (
-        <div className="flex flex-col gap-0.5 rounded-xl border border-gold/45 bg-gradient-to-br from-cream via-cream/90 to-white/85 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] sm:gap-1 sm:px-5 sm:py-3.5">
+        <div className="flex min-w-0 flex-col gap-1 sm:gap-1.5">
           {date ? (
-            <p className="font-display text-[1.0625rem] leading-snug tracking-[0.02em] text-maroon sm:text-lg md:text-xl">
+            <p className="font-display text-sm leading-snug tracking-[0.02em] text-maroon sm:text-base md:text-lg">
               {date}
             </p>
           ) : null}
           {time ? (
-            <p className="border-t border-gold/25 pt-2 font-accent text-[0.8125rem] uppercase tracking-[0.28em] text-forest/88 sm:border-gold/30 sm:pt-2.5 sm:text-sm">
+            <p className="font-accent text-[0.6875rem] uppercase tracking-[0.26em] text-forest/85 sm:text-xs">
               {time}
             </p>
           ) : null}
@@ -63,45 +62,35 @@ export function EventCard({
       ) : null}
 
       {lunch || dinner || attire ? (
-        <div className="rounded-2xl border border-gold/45 bg-gradient-to-br from-cream/95 via-white/90 to-cream/75 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_12px_32px_-18px_rgba(122,30,44,0.12)] sm:px-6 sm:py-5">
-          <div className="flex flex-col gap-0 divide-y divide-gold/20">
-            {lunch ? (
-              <div className="flex gap-2.5 pb-2.5 pt-0 first:pt-0 sm:gap-3 sm:pb-3">
-                <span className="shrink-0 pt-[1px] font-accent text-[0.58rem] uppercase tracking-[0.32em] text-amber-900/80 sm:text-[0.62rem]">
-                  Lunch
-                </span>
-                <span className="min-w-0 text-[11px] leading-snug text-forest/88 sm:text-xs">
-                  {lunch}
-                </span>
-              </div>
-            ) : null}
-            {dinner ? (
-              <div className="flex gap-2.5 pb-2.5 pt-2.5 sm:gap-3 sm:pb-3 sm:pt-3">
-                <span className="shrink-0 pt-[1px] font-accent text-[0.58rem] uppercase tracking-[0.32em] text-maroon/80 sm:text-[0.62rem]">
-                  Dinner
-                </span>
-                <span className="min-w-0 text-[11px] leading-snug text-forest/88 sm:text-xs">
-                  {dinner}
-                </span>
-              </div>
-            ) : null}
-            {attire ? (
-              <div
-                className={`flex gap-2.5 pb-0 sm:gap-3 ${hasMeals ? "pt-2.5 sm:pt-3" : ""}`}
-              >
-                <span className="shrink-0 pt-[1px] font-accent text-[0.58rem] uppercase tracking-[0.32em] text-forest/65 sm:text-[0.62rem]">
-                  Attire
-                </span>
-                <span className="min-w-0 text-[11px] leading-snug text-maroon/90 sm:text-xs">
-                  {attire}
-                </span>
-              </div>
-            ) : null}
-          </div>
+        <div className="flex min-w-0 flex-col gap-1 border-l border-gold/30 pl-3 sm:gap-1.5 sm:pl-4">
+          {lunch ? (
+            <p className="min-w-0 text-[10px] leading-snug text-forest/85 sm:text-[11px]">
+              <span className="whitespace-nowrap font-accent text-[0.52rem] uppercase tracking-[0.24em] text-amber-900/78 sm:text-[0.56rem]">
+                Lunch ·{" "}
+              </span>
+              <span className="break-words">{lunch}</span>
+            </p>
+          ) : null}
+          {dinner ? (
+            <p className="min-w-0 text-[10px] leading-snug text-forest/85 sm:text-[11px]">
+              <span className="whitespace-nowrap font-accent text-[0.52rem] uppercase tracking-[0.24em] text-maroon/78 sm:text-[0.56rem]">
+                Dinner ·{" "}
+              </span>
+              <span className="break-words">{dinner}</span>
+            </p>
+          ) : null}
+          {attire ? (
+            <p className="min-w-0 text-[10px] leading-snug text-maroon/88 sm:text-[11px]">
+              <span className="whitespace-nowrap font-accent text-[0.52rem] uppercase tracking-[0.24em] text-forest/62 sm:text-[0.56rem]">
+                Attire ·{" "}
+              </span>
+              <span className="break-words">{attire}</span>
+            </p>
+          ) : null}
         </div>
       ) : null}
 
-      <p className="text-sm leading-relaxed text-forest/82 sm:text-[0.9375rem]">
+      <p className="text-xs leading-relaxed text-forest/82 sm:text-sm">
         {description}
       </p>
       <div

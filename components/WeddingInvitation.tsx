@@ -39,7 +39,7 @@ const events = [
       "Turmeric, laughter, and blessings—colourful rituals before the big day.",
   },
   {
-    title: "Sungeet",
+    title: "Sangeet",
     date: "Wed 6 May 2026",
     time: "6:00 PM onwards",
     dinner: "Following performances",
